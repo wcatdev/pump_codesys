@@ -1,0 +1,927 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21 Patch 3" creationDateTime="2026-01-11T16:30:25.2277149" />
+  <contentHeader name="testImport.project" modificationDateTime="2026-01-11T16:23:50.3124934">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/application" handleUnknown="implementation">
+      <resource name="Application">
+        <task name="MainTask" interval="PT0.02S" priority="1">
+          <pouInstance name="PLC_PRG" typeName="">
+            <documentation>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+            </documentation>
+          </pouInstance>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+              <TaskSettings KindOfTask="Cyclic" Interval="t#20ms" IntervalUnit="ms" WithinSPSTimeSlicing="true">
+                <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+              </TaskSettings>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>a4133277-0c93-4f7c-856f-f43db91586f3</ObjectId>
+            </data>
+          </addData>
+        </task>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+            <dataType name="E_PrgState">
+              <baseType>
+                <enum>
+                  <values>
+                    <value name="INIT" value="0" />
+                    <value name="RESOLVE" value="1" />
+                    <value name="CONNECT" value="2" />
+                    <value name="READ" value="3" />
+                    <value name="GET_VALS" value="4" />
+                    <value name="DONE" value="5" />
+                  </values>
+                </enum>
+              </baseType>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                  <Attributes>
+                    <Attribute Name="qualified_only" Value="" />
+                    <Attribute Name="strict" Value="" />
+                  </Attributes>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>58a47b1b-767b-4e53-925f-0a040523c623</ObjectId>
+                </data>
+              </addData>
+            </dataType>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+            <dataType name="E_Protobuf_Type">
+              <baseType>
+                <enum>
+                  <values>
+                    <value name="UNKNOWN" value="-1" />
+                    <value name="VARINT" value="0" />
+                    <value name="I64" value="1" />
+                    <value name="LEN_T" value="2" />
+                    <value name="SGROUP" value="3" />
+                    <value name="EGROUP" value="4" />
+                    <value name="I32" value="5" />
+                  </values>
+                </enum>
+              </baseType>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                  <EnumValueDocumentation>
+                    <EnumValue>
+                      <Name>VARINT</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> int32, int64, uint32, uint64, sint32, sint64, bool, enum</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                    <EnumValue>
+                      <Name>I64</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> fixed64, sfixed64, double</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                    <EnumValue>
+                      <Name>LEN_T</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> string, bytes, embedded messages, packed repeated fields</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                    <EnumValue>
+                      <Name>SGROUP</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> group start (deprecated)</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                    <EnumValue>
+                      <Name>EGROUP</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> group end (deprecated)</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                    <EnumValue>
+                      <Name>I32</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> fixed32, sfixed32, float</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                  </EnumValueDocumentation>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>a11298d3-4c33-46ee-849a-c512b771d95d</ObjectId>
+                </data>
+              </addData>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+************************
+* ProtoBuf | IEC-61131-3 *
+* ---------+-------------*
+* int32    | DINT
+* int64    | LINT
+* uint32   | UDINT
+* uint64   | ULINT
+* sint32   | DINT
+* sint64   | LINT
+* bool     | BOOL
+* enum     |
+* fixed64  | ULINT
+* sfixed64 | LINT
+* double   | LREAL
+* 
+*************************</xhtml>
+              </documentation>
+            </dataType>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+            <dataType name="E_Datatype">
+              <baseType>
+                <enum>
+                  <values>
+                    <value name="DINT_T" value="0" />
+                    <value name="UDINT_T" value="1" />
+                    <value name="LINT_T" value="2" />
+                    <value name="ULINT_T" value="3" />
+                    <value name="STRING_T" value="4" />
+                    <value name="REAL_T" value="5" />
+                    <value name="LREAL_T" value="6" />
+                  </values>
+                </enum>
+              </baseType>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+                  <EnumValueDocumentation>
+                    <EnumValue>
+                      <Name>DINT_T</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> 32-bit signed</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                    <EnumValue>
+                      <Name>UDINT_T</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> 32-bit unsigned</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                    <EnumValue>
+                      <Name>LINT_T</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> 64-bit signed</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                    <EnumValue>
+                      <Name>ULINT_T</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> 64-bit unsigned</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                    <EnumValue>
+                      <Name>STRING_T</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> string (81 bytes)</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                    <EnumValue>
+                      <Name>REAL_T</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> IEEE 754 single precision (32-bit)</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                    <EnumValue>
+                      <Name>LREAL_T</Name>
+                      <Documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> IEEE 754 double precision (64-bit)</xhtml>
+                      </Documentation>
+                    </EnumValue>
+                  </EnumValueDocumentation>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>5bc24ede-a3eb-4695-8e60-087318593e93</ObjectId>
+                </data>
+              </addData>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}</xhtml>
+              </documentation>
+            </dataType>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+            <dataType name="ST_ProtobufField">
+              <baseType>
+                <struct>
+                  <variable name="dtype">
+                    <type>
+                      <derived name="E_Datatype" />
+                    </type>
+                  </variable>
+                  <variable name="data">
+                    <type>
+                      <derived name="U_CombinedTypes" />
+                    </type>
+                  </variable>
+                </struct>
+              </baseType>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>11d022c8-6058-4783-95e0-9ac449639b5f</ObjectId>
+                </data>
+              </addData>
+            </dataType>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+            <pou name="PLC_PRG" pouType="program">
+              <interface>
+                <localVars>
+                  <variable name="state">
+                    <type>
+                      <derived name="E_PrgState" />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="E_PrgState.INIT" />
+                    </initialValue>
+                  </variable>
+                  <variable name="fbTCP_Client">
+                    <type>
+                      <derived name="NBS.TCP_Client" />
+                    </type>
+                  </variable>
+                  <variable name="fbTCP_Read">
+                    <type>
+                      <derived name="NBS.TCP_Read" />
+                    </type>
+                  </variable>
+                  <variable name="fbResolveHostname">
+                    <type>
+                      <derived name="NBS.ResolveHostname" />
+                    </type>
+                  </variable>
+                  <variable name="addr">
+                    <type>
+                      <derived name="NBS.IPv4Address" />
+                    </type>
+                  </variable>
+                  <variable name="itfIPAddress">
+                    <type>
+                      <derived name="NBS.IIPAddress" />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="addr" />
+                    </initialValue>
+                  </variable>
+                  <variable name="sHostName">
+                    <type>
+                      <string />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="'aspire3.local'" />
+                    </initialValue>
+                  </variable>
+                  <variable name="port">
+                    <type>
+                      <UINT />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="1234" />
+                    </initialValue>
+                  </variable>
+                  <variable name="fbMyLogger">
+                    <type>
+                      <derived name="FB_MyLogger" />
+                    </type>
+                  </variable>
+                  <variable name="fbProtobuf">
+                    <type>
+                      <derived name="FB_Protobuf" />
+                    </type>
+                  </variable>
+                  <variable name="uStrBuf">
+                    <type>
+                      <derived name="U_StringBuf" />
+                    </type>
+                  </variable>
+                  <variable name="nNumFields">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="nFieldNum">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="eDataType">
+                    <type>
+                      <derived name="E_Datatype" />
+                    </type>
+                  </variable>
+                  <variable name="uCombined">
+                    <type>
+                      <array>
+                        <dimension lower="0" upper="9" />
+                        <baseType>
+                          <derived name="U_CombinedTypes" />
+                        </baseType>
+                      </array>
+                    </type>
+                  </variable>
+                  <variable name="myCnt">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">CASE state OF
+E_PrgState.INIT:
+	fbTCP_Client(xEnable := FALSE, itfIPAddress := addr, uiPort := port);
+	
+E_PrgState.RESOLVE:
+	fbResolveHostname(xExecute := TRUE, sHostname := sHostName, itfIPAddress := itfIPAddress);
+	IF fbResolveHostname.xDone THEN
+		state := E_PrgState.CONNECT;
+	END_IF
+
+E_PrgState.CONNECT:
+	fbTCP_Client(xEnable := TRUE, itfIPAddress := addr, uiPort := port);
+	// After the connection is established xActive and xBusy is TRUE and the itfConnection output is valid
+	IF fbTCP_Client.xActive = TRUE AND fbTCP_Client.xBusy = TRUE THEN
+		state := E_PrgState.READ;
+	END_IF
+	
+E_PrgState.READ:
+	fbTCP_Read(xEnable := TRUE, itfConnection := fbTCP_Client.itfConnection, pData := ADR(uStrBuf), udiSize := SIZEOF(uStrBuf));
+	// When the data was read successfully, xReady is set to TRUE and udiCount indicates the actually read number of bytes.
+	IF fbTCP_Read.xReady  THEN
+		state := E_PrgState.GET_VALS;
+		fbProtobuf(buf := ADR(uStrBuf.buf), buflen := fbTCP_Read.udiCount);
+		fbTCP_Read(xEnable := FALSE, itfConnection := fbTCP_Client.itfConnection, pData := ADR(uStrBuf), udiSize := SIZEOF(uStrBuf));
+		MEMUtils.MemSet(pbyBuffer := ADR(uStrBuf), byValue := 0, dwSize := SIZEOF(uStrBuf));
+	END_IF
+E_PrgState.GET_VALS:
+	nNumFields := fbProtobuf.GetNumFields();
+
+	FOR nFieldNum := 0 TO nNumFields - 1 DO
+		eDataType := fbProtobuf.GetFieldType(nFieldNum);
+		fbProtobuf.GetField(fieldNum := nfieldNum, buf := ADR(uCombined[nFieldNum]));
+	END_FOR
+	state := E_PrgState.DONE;
+	
+E_PrgState.DONE:
+	;
+END_CASE 
+</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>7d7e62c2-cc1a-4c01-bcb7-5f4601eb93d4</ObjectId>
+                </data>
+              </addData>
+            </pou>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+            <pou name="FB_MyLogger" pouType="functionBlock">
+              <interface>
+                <inputVars>
+                  <variable name="message">
+                    <type>
+                      <string />
+                    </type>
+                  </variable>
+                </inputVars>
+                <localVars>
+                  <variable name="result">
+                    <type>
+                      <derived name="Component_Manager.SysTypes.RTS_IEC_RESULT" />
+                    </type>
+                  </variable>
+                  <variable name="componentID">
+                    <type>
+                      <UDINT />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">componentID	: UDINT := 16#FFFF0000 AND CMPID_IecCode AND 42;</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="name">
+                    <type>
+                      <string />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="'myLogComponentName'" />
+                    </initialValue>
+                  </variable>
+                  <variable name="once">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="TRUE" />
+                    </initialValue>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">message		: STRING := 'my message';</xhtml>
+                    </documentation>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// Execute this once and cache "componentID" in a global variable.
+IF componentID = 0 THEN
+	Component_Manager.CMAddComponent2(pszComponent := name, udiVersion := 1, udiCmpId := ADR(componentID), pResult := ADR(result));
+END_IF
+
+// Use the cached "componentID".
+IF once THEN
+	CmpLog.LogAdd2(hLogger := CmpLog.LogConstants.LOG_STD_LOGGER, udiCmpID := componentID, udiClassID := CmpLog.LogClass.LOG_INFO, 1, 1, pszInfo := message);
+	//once := false;	
+END_IF
+</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>ecc961d7-8e9b-4d13-8887-86c09479f333</ObjectId>
+                </data>
+              </addData>
+            </pou>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+            <pou name="FB_Protobuf" pouType="functionBlock">
+              <interface>
+                <inputVars>
+                  <variable name="val">
+                    <type>
+                      <BYTE />
+                    </type>
+                  </variable>
+                  <variable name="buf">
+                    <type>
+                      <pointer>
+                        <baseType>
+                          <BYTE />
+                        </baseType>
+                      </pointer>
+                    </type>
+                  </variable>
+                  <variable name="buflen">
+                    <type>
+                      <derived name="__UXINT" />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="0" />
+                    </initialValue>
+                  </variable>
+                </inputVars>
+                <localVars>
+                  <variable name="wiretype">
+                    <type>
+                      <derived name="E_Protobuf_Type" />
+                    </type>
+                    <initialValue>
+                      <simpleValue value="UNKNOWN" />
+                    </initialValue>
+                  </variable>
+                  <variable name="typename">
+                    <type>
+                      <array>
+                        <dimension lower="-1" upper="5" />
+                        <baseType>
+                          <string />
+                        </baseType>
+                      </array>
+                    </type>
+                    <initialValue>
+                      <arrayValue>
+                        <value>
+                          <simpleValue value="'UNKNOWN'" />
+                        </value>
+                        <value>
+                          <simpleValue value="'VARINT'" />
+                        </value>
+                        <value>
+                          <simpleValue value="'I64'" />
+                        </value>
+                        <value>
+                          <simpleValue value="'LEN'" />
+                        </value>
+                        <value>
+                          <simpleValue value="'SGROUP'" />
+                        </value>
+                        <value>
+                          <simpleValue value="'EGROUP'" />
+                        </value>
+                        <value>
+                          <simpleValue value="'I32'" />
+                        </value>
+                      </arrayValue>
+                    </initialValue>
+                  </variable>
+                  <variable name="len">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="fld_num">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="logger">
+                    <type>
+                      <derived name="FB_MyLogger" />
+                    </type>
+                  </variable>
+                  <variable name="dbgstr">
+                    <type>
+                      <string />
+                    </type>
+                  </variable>
+                  <variable name="numFields">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="aFields">
+                    <type>
+                      <array>
+                        <dimension lower="0" upper="255" />
+                        <baseType>
+                          <derived name="U_CombinedTypes" />
+                        </baseType>
+                      </array>
+                    </type>
+                  </variable>
+                  <variable name="nShift">
+                    <type>
+                      <LINT />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF buflen = 0 THEN
+	buflen := 1;
+	buf := ADR(val);
+END_IF
+
+WHILE buflen &gt; 0 DO
+	val := buf^;
+	CASE wiretype OF
+	UNKNOWN:
+		wiretype := val AND 2#0000_0111;
+		fld_num := SHR(val, 3);
+		len := -1;
+		dbgstr := CONCAT('[', INT_TO_STRING(fld_num));
+		dbgstr := CONCAT(dbgstr, '] ');
+		dbgstr := CONCAT(dbgstr, typename[wiretype]);
+		logger(message := dbgstr);
+	VARINT:
+		IF len &lt; 0 THEN
+			len := 0;
+		END_IF
+		dbgstr := CONCAT('parse_varint: ', BYTE_TO_STRING(val));
+		logger(message := dbgstr);
+		aFields[numFields]._lint := aFields[numFields]._lint OR SHL(val AND 16#7F, nShift);
+		nShift := nShift + 7;
+		IF NOT val.7 THEN
+			// sign extend
+			IF SHL(nShift, LINT#64) &lt;&gt; 0 AND_THEN val.6 THEN
+				aFields[numFields]._lint := aFields[numFields]._lint OR LINT#0 - SHL(LINT#1 , nShift);
+			END_IF
+			logger(message := 'parse_varint: done');
+			wiretype := UNKNOWN;
+			numFields := numFields + 1;
+		END_IF	
+	I64:
+		IF len &lt; 0 THEN
+			len := SIZEOF(LINT);
+		END_IF
+		
+		dbgstr := CONCAT('parse_i64: ', BYTE_TO_STRING(val));
+		logger(message := dbgstr);
+		aFields[numFields].raw[SIZEOF(LINT) - len] := val;
+
+		IF len = 1 THEN
+			wiretype := UNKNOWN;
+			numFields := numFields + 1;
+			logger(message := 'parse_i64: done');
+		ELSE
+			len := len - 1; 
+		END_IF
+		
+	LEN_T:
+		IF len &lt; 0 THEN
+			IF val.7 THEN
+				dbgstr := CONCAT('parse_len: len=', BYTE_TO_STRING(val));
+				logger(message := dbgstr);
+			ELSE
+				logger(message := 'parse_len: len=(VARINT UNSUPPORTED)');
+			END_IF
+		ELSIF len &gt; 0 THEN
+				dbgstr := CONCAT('parse_len: data=', BYTE_TO_STRING(val));
+				logger(message := dbgstr);
+		ELSE
+			wiretype := UNKNOWN;
+			numFields := numFields + 1;
+			logger(message := 'parse_len: done');	
+		END_IF
+	
+	SGROUP:
+		logger(message := 'SGROUP unsupported');
+	
+	EGROUP:
+		logger(message := 'EGROUP unsupported');
+	
+	I32:
+		IF len &lt; 0 THEN
+			len := SIZEOF(DINT);
+		END_IF
+		
+		dbgstr := CONCAT('parse_i32: ', BYTE_TO_STRING(val));
+		logger(message := dbgstr);
+		aFields[numFields].raw[SIZEOF(DINT) - len] := val;
+
+		IF len = 1 THEN
+			wiretype := UNKNOWN;
+			numFields := numFields + 1;
+			logger(message := 'parse_i32: done');
+		ELSE
+			len := len - 1; 
+		END_IF
+		
+	ELSE
+		logger(message := CONCAT('unknown type: ', BYTE_TO_STRING(val)));
+	END_CASE
+	
+	buf := buf + SIZEOF(BYTE);
+	buflen := buflen - 1;
+END_WHILE;</xhtml>
+                </ST>
+              </body>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                  <Method name="GetNumFields" ObjectId="9dc9e3fe-845b-4f49-b600-f44627804a0a">
+                    <interface>
+                      <returnType>
+                        <INT />
+                      </returnType>
+                    </interface>
+                    <body>
+                      <ST>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">GetNumFields := numFields;</xhtml>
+                      </ST>
+                    </body>
+                    <addData />
+                  </Method>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                  <Method name="GetField" ObjectId="1d4aac70-47c1-4555-8db7-1f8fda8cddae">
+                    <interface>
+                      <returnType>
+                        <INT />
+                      </returnType>
+                      <inputVars>
+                        <variable name="fieldNum">
+                          <type>
+                            <INT />
+                          </type>
+                        </variable>
+                        <variable name="buf">
+                          <type>
+                            <derived name="__XWORD" />
+                          </type>
+                        </variable>
+                      </inputVars>
+                    </interface>
+                    <body>
+                      <ST>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">IF fieldNum &lt; 1 AND_THEN fieldNum &gt; numFields THEN
+	GetField := -1;
+ELSE
+	MEMUtils.MemCpy(pbyDest := buf, pbySrc := ADR(aFields[fieldNum]), SIZEOF(U_CombinedTypes));
+END_IF</xhtml>
+                      </ST>
+                    </body>
+                    <addData />
+                  </Method>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                  <Method name="GetFieldType" ObjectId="1884bc4b-edd3-4dc3-974b-be50352a590f">
+                    <interface>
+                      <returnType>
+                        <derived name="E_Datatype" />
+                      </returnType>
+                      <inputVars>
+                        <variable name="fieldIndex">
+                          <type>
+                            <INT />
+                          </type>
+                        </variable>
+                      </inputVars>
+                    </interface>
+                    <body>
+                      <ST>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">// FIXME
+IF fieldIndex &gt;= 0 AND_THEN fieldIndex &lt;= LREAL_T THEN
+	GetFieldType := fieldIndex;
+ELSE
+	GetFieldType := DINT_T;
+END_IF</xhtml>
+                      </ST>
+                    </body>
+                    <addData />
+                  </Method>
+                </data>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>8b660156-5e73-475b-8ddd-bcde72c17c12</ObjectId>
+                </data>
+              </addData>
+            </pou>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/union" handleUnknown="implementation">
+            <union name="U_StringBuf">
+              <variable name="buf">
+                <type>
+                  <array>
+                    <dimension lower="0" upper="1023" />
+                    <baseType>
+                      <BYTE />
+                    </baseType>
+                  </array>
+                </type>
+              </variable>
+              <variable name="str">
+                <type>
+                  <string length="1024" />
+                </type>
+              </variable>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>1ebd790b-64d7-454c-9cc4-ac94fd5b2f58</ObjectId>
+                </data>
+              </addData>
+            </union>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/union" handleUnknown="implementation">
+            <union name="U_CombinedTypes">
+              <variable name="_dint">
+                <type>
+                  <DINT />
+                </type>
+              </variable>
+              <variable name="_udint">
+                <type>
+                  <UDINT />
+                </type>
+              </variable>
+              <variable name="_lint">
+                <type>
+                  <LINT />
+                </type>
+              </variable>
+              <variable name="_ulint">
+                <type>
+                  <ULINT />
+                </type>
+              </variable>
+              <variable name="_string">
+                <type>
+                  <string />
+                </type>
+              </variable>
+              <variable name="_real">
+                <type>
+                  <REAL />
+                </type>
+              </variable>
+              <variable name="_lreal">
+                <type>
+                  <LREAL />
+                </type>
+              </variable>
+              <variable name="raw">
+                <type>
+                  <array>
+                    <dimension lower="0" upper="7" />
+                    <baseType>
+                      <BYTE />
+                    </baseType>
+                  </array>
+                </type>
+              </variable>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>d88e0e6a-005c-4bb2-8d64-490457f87fd0</ObjectId>
+                </data>
+              </addData>
+            </union>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+            <Libraries>
+              <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+              <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (CODESYS)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+              <Library Name="#CAA Device Diagnosis" Namespace="DED" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CAA Device Diagnosis, 3.5.21.0 (CAA Technical Workgroup)" />
+              <Library Name="#Standard" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="Standard, * (System)" />
+              <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+              <Library Name="#NetBaseSrv" Namespace="NBS" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="Net Base Services, * (CODESYS)" />
+              <Library Name="#KunbusIoDrvRevPiBridge" Namespace="RevPiLib" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="KunbusIoDrvRevPiBridge, 2.4.0.0 (Kunbus GmbH)" />
+              <Library Name="#Component Manager" Namespace="Component_Manager" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="Component Manager, * (System)" />
+              <Library Name="#CmpLog" Namespace="CmpLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="CmpLog, * (System)" />
+              <Library Name="#Util" Namespace="Util" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="Util, * (System)" />
+              <Library Name="#StringUtils" Namespace="Stu" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="StringUtils, * (System)" />
+              <Library Name="#MemoryUtils" Namespace="MEMUtils" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="MemoryUtils, * (3S - Smart Software Solutions GmbH)" />
+              <Library Name="#TextListUtils" Namespace="TLU" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="TextListUtils, * (System)" />
+              <Library Name="#CmpDynamicText" Namespace="CmpDynamicText" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="CmpDynamicText" />
+              <Library Name="#System_VisuElems" Namespace="VisuElems" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElems, 4.8.1.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuElemMeter" Namespace="VisuElemMeter" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemMeter, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuElemsSpecialControls" Namespace="VisuElemsSpecialControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsSpecialControls, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuElemsWinControls" Namespace="VisuElemsWinControls" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsWinControls, 4.8.1.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuElemTextEditor" Namespace="VisuElemTextEditor" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTextEditor, 4.8.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuElemTrace" Namespace="VisuElemTrace" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemTrace, 4.8.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuNativeControl" Namespace="VisuNativeControl" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuNativeControl, 4.8.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuElemsAlarm" Namespace="VisuElemsAlarm" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsAlarm, 4.8.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuElemCamDisplayer" Namespace="VisuElemCamDisplayer" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemCamDisplayer, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuElem3DPath" Namespace="VisuElem3DPath" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElem3DPath, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuElemsDateTime" Namespace="VisuElemsDateTime" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemsDateTime, 4.8.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuElemXYChart" Namespace="VisuElemXYChart" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuElemXYChart, 4.8.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#System_VisuInputs" Namespace="VisuInputs" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="VisuInputs, 4.7.0.0 (System)" ResolverGuid="2717eb6a-dd07-4c66-8d8d-cacebd7b18ae" />
+              <Library Name="#CmpErrors" Namespace="CmpErrors" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="CmpErrors, * (System)" />
+              <Library Name="#SysProcess" Namespace="SysProcess" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="SysProcess, * (System)" />
+              <PlaceholderRedirections>
+                <PlaceholderRedirection Placeholder="VisuSymbols" Redirection="VisuSymbols, 4.5.0.0 (System)" />
+                <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                <PlaceholderRedirection Placeholder="Standard64" Redirection="Standard64, 3.5.20.0 (System)" />
+                <PlaceholderRedirection Placeholder="Util" Redirection="Util, 3.5.21.0 (System)" />
+                <PlaceholderRedirection Placeholder="StringUtils" Redirection="StringUtils, 3.5.20.0 (System)" />
+                <PlaceholderRedirection Placeholder="Collections" Redirection="Collections, 3.5.17.0 (System)" />
+              </PlaceholderRedirections>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                  <ObjectId>9a7bfe0e-63c5-4473-9f96-889abec6efee</ObjectId>
+                </data>
+              </addData>
+            </Libraries>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/buildproperties" handleUnknown="implementation">
+            <BuildProperties>
+              <CompilerDefines>GENERATE_OVERLAY_VISU,VISU_USEPROPERTYINFO</CompilerDefines>
+            </BuildProperties>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>135ecc71-76b4-4bb3-bed8-4752c8edb87d</ObjectId>
+          </data>
+        </addData>
+      </resource>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="Application" ObjectId="135ecc71-76b4-4bb3-bed8-4752c8edb87d">
+          <Object Name="MainTask" ObjectId="a4133277-0c93-4f7c-856f-f43db91586f3" />
+          <Object Name="E_PrgState" ObjectId="58a47b1b-767b-4e53-925f-0a040523c623" />
+          <Folder Name="Protobuf">
+            <Object Name="E_Protobuf_Type" ObjectId="a11298d3-4c33-46ee-849a-c512b771d95d" />
+            <Object Name="ST_ProtobufField" ObjectId="11d022c8-6058-4783-95e0-9ac449639b5f" />
+            <Object Name="FB_Protobuf" ObjectId="8b660156-5e73-475b-8ddd-bcde72c17c12">
+              <Object Name="GetNumFields" ObjectId="9dc9e3fe-845b-4f49-b600-f44627804a0a" />
+              <Object Name="GetField" ObjectId="1d4aac70-47c1-4555-8db7-1f8fda8cddae" />
+              <Object Name="GetFieldType" ObjectId="1884bc4b-edd3-4dc3-974b-be50352a590f" />
+            </Object>
+            <Object Name="U_CombinedTypes" ObjectId="d88e0e6a-005c-4bb2-8d64-490457f87fd0" />
+          </Folder>
+          <Object Name="E_Datatype" ObjectId="5bc24ede-a3eb-4695-8e60-087318593e93" />
+          <Object Name="PLC_PRG" ObjectId="7d7e62c2-cc1a-4c01-bcb7-5f4601eb93d4" />
+          <Object Name="FB_MyLogger" ObjectId="ecc961d7-8e9b-4d13-8887-86c09479f333" />
+          <Object Name="U_StringBuf" ObjectId="1ebd790b-64d7-454c-9cc4-ac94fd5b2f58" />
+          <Object Name="Library Manager" ObjectId="9a7bfe0e-63c5-4473-9f96-889abec6efee" />
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
